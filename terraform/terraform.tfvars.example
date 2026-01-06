@@ -1,0 +1,26 @@
+# Copy this file to terraform.tfvars and fill in your values
+aws_region   = "eu-west-1"
+environment  = "dev"
+project_name = "jira-extraction"
+
+# JIRA Configuration (sensitive values)
+jira_url       = "https://your-company.atlassian.net"
+jira_username  = "your-email@company.com"
+jira_api_token = "your-jira-api-token"
+
+# Schedule Configuration
+schedule_expression = "cron(0 11 ? * FRI *)" # Every Friday at 11:00 AM UTC
+
+# Lambda Configuration
+lambda_timeout  = 900  # 15 minutes
+lambda_memory   = 1024 # 1GB
+max_concurrency = 5    # Max parallel team extractions
+
+# Log Retention
+retention_days = 14
+
+# Teams Configuration File Path (optional - defaults to config/teams.yaml)
+# teams_config_file = "config/teams-prod.yaml"     # For production
+# teams_config_file = "config/teams-staging.yaml"  # For staging
+# teams_config_file = "config/teams-dev.yaml"      # For development
+teams_config_file = "config/teams.yaml"

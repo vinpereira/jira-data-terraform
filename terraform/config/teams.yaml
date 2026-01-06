@@ -1,0 +1,122 @@
+Teams:
+  team-frontend:
+    Project Key: "FRONT"
+    Enabled: true
+
+    Extraction Levels:
+      epics:
+        Enabled: true
+        JQL: "project = FRONT AND issuetype = Epic AND updated >= -8w"
+        
+        Workflow:
+          Planning:
+            - Open
+            - To Do
+            - Planning
+            - Analysis
+          In Progress:
+            - In Progress
+            - Active
+            - Development
+          Review:
+            - Review
+            - Validation
+            - Testing
+          Released:
+            - Done
+            - Closed
+            - Cancelled
+            - Resolved
+        
+        Attributes:
+          Issue Type: issuetype
+          Priority: priority
+          Resolution: resolution
+          Due Date: duedate
+          Story Points: customfield_10005
+          # Team: customfield_11000
+        
+        Feature Flags:
+          mask_name: true
+          mask_link: true
+        
+        Analysis Config:
+          Lead Time:
+            Start: Planning
+            End: Released
+          Cycle Time:
+            Start: In Progress
+            End: Released
+          Statuses to Analyze:
+            - In Progress
+            - Review
+          Working Statuses:
+            - In Progress
+          Waiting Statuses:
+            - Review
+          Resolutions:
+            - Done
+            - Resolved
+          Issue Types: Epic
+          Percentiles: [50, 70, 85, 95]
+
+      issues:
+        Enabled: true
+        JQL: "project = FRONT AND issuetype != Epic AND updated >= -8w"
+
+        Workflow:
+          Triage:
+            - (Created)
+            - Triage
+          
+          Backlog: Backlog
+          Dev in Progress: Dev In Progress
+          In Pull Request: In Pull Request
+          Dev Completed: Dev Completed
+          In Review: In Review
+          
+          Done:
+            - Done
+            - Resolved
+            - Cancelled
+            - Won't Do
+        
+        Attributes:
+          Issue Type: issuetype
+          Priority: priority
+          Resolution: resolution
+          Parent: parent
+          Assignee: assignee
+          Story Points: customfield_10005
+          Team: customfield_11000
+
+        Feature Flags:
+          mask_name: true
+          mask_link: true
+
+        Analysis Config:
+          Lead Time:
+            Start: Triage
+            End: Done
+          Cycle Time:
+            Start: In Progress
+            End: Done
+          Statuses to Analyze:
+            - In Progress
+            - In Pull Request
+            - Dev Completed
+            - In Review
+          Working Statuses:
+            - In Progress
+            - In Review
+          Waiting Statuses:
+            - In Pull Request
+            - Dev Completed
+          Resolutions:
+            - Done
+            - Resolved
+          Issue Types:
+            - Bug
+            - Story
+            - Task
+          Percentiles: [50, 70, 85, 95]
